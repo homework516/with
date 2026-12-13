@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>곁에 · 독거노인 AI 돌봄 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#eef4f7;--card:#fff;--ink:#14263a;--mut:#56687a;--pri:#12806a;--onpri:#fff;--pril:#d9efe9;--warn:#c8372d;--line:#d9e3ea;--sun:#ffc940;--onsun:#3a2a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#172633;--ink:#eef4f8;--mut:#9db0bf;--pri:#52d1b0;--onpri:#06251d;--pril:#173d36;--warn:#ff7a6e;--line:#26394a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a24;--card:#172633;--ink:#eef4f8;--mut:#9db0bf;--pri:#52d1b0;--onpri:#06251d;--pril:#173d36;--warn:#ff7a6e;--line:#26394a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:18px;line-height:1.5;background-color:var(--bg)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+#app{max-width:480px;margin:0 auto}
+.scr{display:none;padding:22px 18px 120px}.scr.on{display:block}
+h1{font-size:28px;margin:0;font-weight:900;letter-spacing:-.02em}
+h2{font-size:22px;margin:26px 0 4px;font-weight:700}
+.mut{color:var(--mut);font-size:16px;margin:2px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{background:var(--sun);color:var(--onsun);font-weight:700;border-radius:99px;padding:6px 14px;font-size:16px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-size:20px;font-weight:700;background:var(--pri);color:var(--onpri);margin-top:10px}
+.btn.alt{background:var(--pril);color:var(--pri)}.btn.red{background:var(--warn);color:#fff}
+.btn:focus-visible,nav button:focus-visible,.mic:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.mic{display:block;margin:26px auto 8px;width:188px;height:188px;border-radius:50%;border:0;background:var(--pri);color:var(--onpri);font-size:22px;font-weight:900;box-shadow:0 0 0 14px var(--pril),0 0 0 15px var(--line);line-height:1.3}
+.mic small{display:block;font-size:16px;font-weight:500;opacity:.9}
+.hint{text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-size:19px}
+.mini{border:0;border-radius:12px;padding:10px 14px;background:var(--pril);color:var(--pri);font-weight:700;font-size:16px}
+input[type=text]{width:100%;font-size:20px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tg input{width:26px;height:26px;accent-color:var(--pri)}
+.watch{width:210px;height:210px;border-radius:56px;background:#0b1117;color:#fff;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border:10px solid #2b3945}
+.watch .t{font-size:40px;font-weight:900}.watch .s{font-size:15px;color:#9fe3cf}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.k .n{font-size:30px;font-weight:900;line-height:1.2}.k .l{font-size:15px;color:var(--mut)}.k .d{font-size:14px;color:var(--pri);font-weight:700}
+.log{font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mini{padding:12px 16px;font-size:18px;min-height:48px;white-space:nowrap}
+.mini:disabled{background:var(--line);color:var(--mut)}
+.fld{display:flex;gap:10px;margin-top:8px}.fld label{flex:1;font-size:16px;color:var(--mut)}
+input[type=number]{width:100%;font-size:22px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;margin-top:4px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 0 9px;font-size:15px;font-weight:700}
+nav button span{display:block;font-size:26px;line-height:1.1}
+nav button.on{color:var(--pri)}
+.ov{position:fixed;inset:0;background:rgba(5,12,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto}
+.b{max-width:88%;padding:12px 16px;border-radius:18px;margin:8px 0;font-size:19px}
+.b.ai{background:var(--card);border:1px solid var(--line)}
+.b.me{background:var(--pri);color:var(--onpri);margin-left:auto}
+.b.sys{background:var(--pril);color:var(--pri);font-size:16px;font-weight:700}
+.al{align-items:center;padding:18px}
+.alb{background:var(--card);border-radius:26px;padding:24px;width:100%;max-width:440px;text-align:center;border:4px solid var(--warn)}
+.cd{font-size:84px;font-weight:900;color:var(--warn);line-height:1}
+@media (prefers-reduced-motion:no-preference){.mic{animation:br 3s ease-in-out infinite}@keyframes br{50%{transform:scale(1.04)}}}
+</style></head>
+<body><div id="app">
+
+<section id="home" class="scr on">
+ <div class="top"><div><h1>곁에</h1><p class="mut" id="gr">오늘도 곁에 있을게요</p></div><div class="chip" id="pt">⭐ 0원</div></div>
+ <button class="mic" id="mic">“<span id="nm1">보리</span>야”<small>눌러서 말하기</small></button>
+ <p class="hint mut">또는 “<b id="nm2">보리</b>야” 하고 불러보세요</p>
+ <div class="card">
+  <b>부르는 이름 바꾸기</b>
+  <p class="mut">부르기 편한 이름을 정해주세요.</p>
+  <input type="text" id="ni" maxlength="6" value="보리" aria-label="부르는 이름">
+  <button class="btn alt" id="ns">이름 저장</button>
+ </div>
+ <div class="card"><b>오늘 일정</b>
+  <div class="row"><span>08:30 아침 약</span><span class="mut">완료 예정</span></div>
+  <div class="row"><span>20:00 하루 이야기</span><span class="mut">저녁에 물어볼게요</span></div>
+ </div>
+</section>
+
+<section id="chk" class="scr">
+ <h1>건강 돌봄</h1><p class="mut">약, 진료, 건강 수치, 위험 신호를 한곳에서 챙겨요.</p>
+ <div class="card"><b>오늘 약·진료</b>
+  <div class="row"><div><b>아침 혈압약</b><p class="mut">식후 1알</p></div><button class="mini" data-m>먹었어요</button></div>
+  <div class="row"><div><b>저녁 당뇨약</b><p class="mut">식전 1알</p></div><button class="mini" data-m>먹었어요</button></div>
+  <div class="row"><div><b>내일 10:00 행복내과</b><p class="mut">정기 진료 · 전날 알려드려요</p></div></div>
+  <div class="row"><div><b>금요일 15:00 재활 운동</b><p class="mut">구민센터</p></div></div>
+ </div>
+ <div class="card"><b>건강 기록</b>
+  <div class="fld"><label>혈압(위 숫자)<input type="number" id="bp" placeholder="예 130" inputmode="numeric"></label><label>혈당<input type="number" id="gl" placeholder="예 110" inputmode="numeric"></label></div>
+  <button class="btn alt" id="rs">기록하기</button><div id="rl"></div>
+ </div>
+ <h2>안부 대화</h2><p class="mut">정해진 시간에 앱이 먼저 말을 걸어요.</p>
+ <div class="card">
+  <div class="row"><div><b>08:30</b><p class="mut">아침 약 · 기분</p></div><button class="mini" data-c>해보기</button></div>
+  <div class="row"><div><b>13:00</b><p class="mut">점심 후 약</p></div><button class="mini" data-c>해보기</button></div>
+  <div class="row"><div><b>20:00</b><p class="mut">하루는 어땠는지</p></div><button class="mini" data-c>해보기</button></div>
+ </div>
+ <div class="card">
+  <label class="tg"><div><b>답할 때마다 10원</b><p class="mut">안부에 답하면 포인트가 쌓여요.</p></div><input type="checkbox" id="ea" checked></label>
+  <div class="row"><span>오늘 모은 돈</span><b id="p2">0원</b></div>
+  <div class="row"><span>한 달 최대(하루 3회)</span><b>900원</b></div>
+ </div>
+<h2>위험 신호 자동 대응</h2><p class="mut">낙상이나 이상 신호가 오면 먼저 괜찮은지 묻고, 답이 없으면 대신 알려요.</p>
+ <div class="watch"><div class="t" id="wt">12:00</div><div class="s">♥ 72 · 걸음 3,420</div></div>
+ <button class="btn red" id="fl">넘어짐 감지 해보기</button>
+ <button class="btn alt" id="hr">심장 이상 감지 해보기</button>
+ <div class="card"><b>대신 신고하는 순서</b>
+  <div class="row"><span>① 본인에게 10초 확인</span></div>
+  <div class="row"><span>② 보호자·돌봄인력 연락</span></div>
+  <div class="row"><span>③ 위치와 함께 119 연결</span></div>
+ </div>
+</section>
+
+<section id="mind" class="scr">
+ <h1>마음 돌봄</h1><p class="mut">외롭지 않게 곁에서 이야기하고, 즐길 거리를 권해요.</p>
+ <button class="btn" id="tk">💬 말벗과 이야기하기</button>
+ <h2>오늘의 추천</h2><p class="mut">하고 싶은 것을 눌러보세요.</p>
+ <div class="card" id="le"></div>
+ <button class="btn alt" id="lm">다른 추천 보기</button>
+</section>
+
+<section id="out" class="scr">
+ <h1>외출 도우미</h1><p class="mut">예약과 이동은 제가 대신 해요.</p>
+ <h2>대신 예약하기</h2>
+ <div class="grid"><button class="btn alt" data-b="taxi">🚕 택시</button><button class="btn alt" data-b="movie">🎬 영화</button><button class="btn alt" data-b="food">🍚 식당</button><button class="btn alt" data-b="book">🏥 병원</button></div>
+ <h2>우리 동네 모임</h2><div class="card" id="ev"></div>
+ <h2>오늘 이동 동선</h2><div class="card" id="rt"></div>
+ <button class="btn" id="rb">동선 정리해줘</button>
+</section>
+
+<section id="car" class="scr">
+ <h1>보호자·돌봄 화면</h1><p class="mut">앞 화면에서 한 행동이 아래 숫자에 바로 반영돼요. 나머지는 발표용 예시 수치입니다.</p>
+ <div id="kp"></div>
+ <h2>최근 기록</h2><div class="card" id="lg"></div>
+</section>
+
+<nav>
+ <button class="on" data-s="home"><span>🏠</span>홈</button>
+ <button data-s="mind"><span>💬</span>마음</button>
+ <button data-s="chk"><span>💊</span>건강</button>
+ <button data-s="out"><span>🚕</span>외출</button>
+ <button data-s="car"><span>👪</span>보호자</button>
+</nav>
+
+<div class="ov" id="sheet"><div class="sh"><div id="chat"></div><div id="act"></div></div></div>
+<div class="ov al" id="alert"><div class="alb"><h1 id="at">괜찮으세요?</h1><div class="cd" id="cd">10</div><p class="mut" id="ad">괜찮으면 아래 버튼을 눌러주세요</p><div id="ap"></div><button class="btn" id="ok">괜찮아요</button></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={name:"보리",pts:0,md:0,mt:0,mp:0,mc:0,ev:0,rt:[],log:[],lonely:0};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const addLog=m=>{S.log.unshift({t:now(),m});draw()};
+function show(id){$$(".scr").forEach(e=>e.classList.toggle("on",e.id===id));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));scrollTo(0,0);draw()}
+$$("nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+setInterval(()=>{$("#wt").textContent=now()},3000);$("#wt").textContent=now();
+function names(){$("#nm1").textContent=$("#nm2").textContent=S.name}
+$("#ns").onclick=()=>{S.name=($("#ni").value.trim()||"보리");names();$("#gr").textContent="이제 “"+S.name+"야”라고 부르면 돼요";say("네, 앞으로 "+S.name+"라고 불러주세요")};
+function earn(){if($("#ea").checked)S.pts+=10}
+function draw(){
+ $("#pt").textContent="⭐ "+S.pts+"원";$("#p2").textContent=S.pts+"원";
+ const med=Math.round((26+S.md)/(30+S.mt)*100),rts=[47,52,39,...S.rt],avg=Math.round(rts.reduce((a,b)=>a+b)/rts.length),mood=Math.round((14+S.mp)/(20+S.mc)*100);
+ const K=(l,n,d)=>`<div class="k"><div class="n">${n}</div><div class="l">${l}</div><div class="d">${d}</div></div>`;
+ $("#kp").innerHTML=
+ `<h2>안전</h2><div class="grid">${K("낙상·응급 감지",3+S.ev+"건","이번 달")}${K("평균 대응 시간",avg+"초","감지→확인·신고")}${K("재발 방지율","82%","예시")}</div>`+
+ `<h2>건강</h2><div class="grid">${K("복약 이행률",med+"%","실시간 반영")}${K("진료·재활 참여",91+"%","예시")}${K("하루 걸음","+18%","3개월 전 대비 예시")}</div>`+
+ `<h2>마음</h2><div class="grid">${K("기분 좋은 날",mood+"%","실시간 반영")}${K("우울 척도(GDS)","8→6","점수가 낮을수록 좋음 · 예시")}${K("고독감 척도","42→35","예시")}${K("삶의 만족도","+0.8점","5점 만점 · 예시")}</div>`+
+ `<h2>돌봄 효율</h2><div class="grid">${K("돌봄인력 1인당","25→60명","예시")}${K("불필요한 방문","-42%","예시")}${K("기록 시간","-70%","예시")}</div>`;
+ $("#lg").innerHTML=S.log.length?S.log.map(l=>`<div class="log"><b>${l.t}</b> ${l.m}</div>`).join(""):'<p class="mut">아직 기록이 없어요. 홈에서 “'+S.name+'야”를 눌러보세요.</p>';
+}
+/* 대화창 */
+const chat=$("#chat"),act=$("#act");
+function bub(w,t){const d=document.createElement("div");d.className="b "+w;d.textContent=t;chat.appendChild(d);d.scrollIntoView({block:"end"});if(w==="ai")say(t)}
+function btn(t,f,c){const b=document.createElement("button");b.className="btn "+(c||"");b.textContent=t;b.onclick=f;act.appendChild(b)}
+function open(){chat.innerHTML="";act.innerHTML="";$("#sheet").classList.add("on")}
+function close(){$("#sheet").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}}
+const SC={
+ taxi:{l:"🚕 택시 불러줘",u:"병원 가게 택시 불러줘",pre:"“행복내과”로 가시는 거죠? 지금 계신 집 앞으로 택시를 부를까요?",y:"네, 불러주세요",post:[["sys","콜택시 센터에 대신 전화하는 중…"],["sys","위치와 목적지를 전달했어요"],["ai","택시가 5분 뒤에 도착해요. 차량번호는 12가 3456이에요. 도착하면 알려드릴게요."]],log:"택시 호출 (행복내과)"},
+ book:{l:"🏥 병원 예약해줘",u:"내일 병원 예약해줘",pre:"내과 정기진료 말씀이시죠? 내일 오전 10시가 비어 있어요. 예약할까요?",y:"네, 예약해주세요",post:[["sys","병원 예약 시스템에 접수하는 중…"],["ai","예약됐어요. 내일 오전 10시 행복내과예요. 전날 저녁에 다시 알려드릴게요."]],log:"병원 예약 (내일 10시)"},
+ fam:{l:"📞 딸에게 전화",u:"딸한테 전화해줘",pre:"따님께 전화를 걸까요?",y:"네, 걸어주세요",post:[["sys","따님께 전화 연결 중…"],["ai","연결됐어요. 편하게 말씀하세요."]],log:"가족 전화 연결"},
+ movie:{l:"🎬 영화 예매",u:"영화 보고 싶어",pre:"토요일 오후 2시, 가까운 극장에 가족 영화가 있어요. 1명 예매할까요?",y:"네, 예매해주세요",post:[["sys","극장 예매 시스템에 접수하는 중…"],["ai","예매됐어요. 토요일 오후 2시, 통로 쪽 자리예요. 가는 택시도 불러드릴까요?"]],log:"영화 예매 (토 14:00)"},
+ food:{l:"🍚 식당 예약",u:"점심 먹을 곳 예약해줘",pre:"집 근처 “할매국밥”이 있어요. 오늘 낮 12시에 1명 예약할까요?",y:"네, 예약해주세요",post:[["sys","식당에 대신 전화하는 중…"],["ai","예약됐어요. 낮 12시에 가시면 돼요. 걸어서 8분이에요."]],log:"식당 예약 (할매국밥 12:00)"},
+ old:{l:"📻 옛날 이야기",u:"옛날 얘기 들려줘",pre:"젊으셨을 때 가장 신나던 기억은 뭐예요? 천천히 들려주세요.",y:"고향 이야기를 할게",post:[["ai","고향 이야기 좋네요. 그때 친구분들 이름이 기억나세요? 오늘 이야기는 일기장에 적어둘게요."]],log:"추억 대화 (일기 기록)"},
+ worry:{l:"🫶 걱정 들어주기",u:"요즘 걱정이 있어",pre:"말씀해주셔서 고마워요. 요즘 잠은 잘 주무세요?",y:"잠이 잘 안 와",post:[["ai","잠이 안 오면 힘드시죠. 오늘 저녁엔 따뜻한 차 한 잔 어때요? 걱정되시면 보호자께도 알려드릴게요."]],log:"걱정 상담 → 수면 문제 기록"},
+ talk:{l:"💬 심심해, 얘기하자",u:"심심해, 얘기하자",pre:"좋아요! 오늘은 날씨가 맑았어요. 점심은 맛있게 드셨어요?",y:"네, 먹었어요",post:[["ai","다행이에요. 오후에 잠깐 산책해보시면 어때요? 30분 뒤에 제가 알려드릴게요."]],log:"말동무 대화 (외로움 해소)"}
+};
+function menu(ks){act.innerHTML="";(ks||["taxi","book","movie","food","fam","talk"]).forEach(k=>btn(SC[k].l,()=>run(k),"alt"));btn("닫기",close)}
+async function run(k){const s=SC[k];act.innerHTML="";bub("me",s.u);await sleep(900);bub("ai",s.pre);await sleep(1200);
+ btn(s.y,async()=>{act.innerHTML="";bub("me",s.y);for(const[w,t]of s.post){await sleep(1100);bub(w,t)}addLog(s.log);if(k==="talk")S.lonely++;act.innerHTML="";btn("다른 부탁하기",()=>{act.innerHTML="";bub("ai","또 필요한 게 있으세요?");menu()},"alt");btn("닫기",close)});
+ btn("아니요",()=>{act.innerHTML="";bub("me","아니야");bub("ai","알겠어요. 필요하면 또 불러주세요.");menu()},"alt")}
+function wake(){open();bub("ai","네, 말씀하세요. 무엇을 도와드릴까요?");menu()}
+$("#mic").onclick=wake;
+/* 안부 확인 */
+const QS=[{q:"아침 약은 드셨나요?",o:["네, 먹었어요","아직이요"],k:"med"},{q:"오늘 기분은 어떠세요?",o:["😊 좋아요","😐 그저 그래요","😞 힘들어요"],k:"mood"},{q:"오늘 누구와 이야기 나누셨어요?",o:["네, 했어요","아직 못 했어요"],k:"talk"}];
+function ask(i){act.innerHTML="";if(i>=QS.length){bub("ai","오늘도 답해주셔서 고마워요."+($("#ea").checked?" 30원이 쌓였어요.":""));btn("닫기",close);return}
+ const q=QS[i];bub("ai",q.q);q.o.forEach((t,j)=>btn(t,()=>{bub("me",t);earn();draw();
+  if(q.k==="med"){S.mt++;if(j===0)S.md++;else{addLog("약을 아직 안 드셨어요 → 다시 알림");bub("ai","괜찮아요. 10분 뒤에 다시 알려드릴게요.")}}
+  if(q.k==="mood"){S.mc++;if(j===0)S.mp++;if(j===2){addLog("기분이 힘들다고 답함 → 보호자에게 알림");bub("ai","많이 힘드셨군요. 제가 곁에 있을게요. 보호자께도 살짝 알려드릴게요.")}}
+  if(q.k==="talk"&&j===1){addLog("오늘 대화 없음 → 말동무 연결 제안");bub("ai","그럼 오늘은 저랑 이야기 나눠요.")}
+  setTimeout(()=>ask(i+1),1100)},j===0?"":"alt"))}
+$$("[data-c]").forEach(b=>b.onclick=()=>{open();bub("sys","정해진 시간이 되어 앱이 켜졌어요 🔔");setTimeout(()=>ask(0),800)});
+/* 워치 응급 */
+let tm;
+function alarm(type){const fall=type==="fall",L=fall?"넘어짐이 감지됐어요":"심장 박동이 이상해요";
+ $("#alert").classList.add("on");$("#at").textContent=L;$("#ap").innerHTML="";$("#ok").style.display="block";$("#ad").textContent="괜찮으면 아래 버튼을 눌러주세요";
+ let n=10;$("#cd").textContent=n;say(L+". 괜찮으세요? 괜찮으시면 화면을 눌러주세요");
+ const end=()=>{clearInterval(tm);$("#alert").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}};
+ $("#ok").onclick=()=>{end();S.ev++;S.rt.push(10-n);addLog("⌚ "+L+" → 본인이 괜찮다고 확인 ("+(10-n)+"초)");};
+ tm=setInterval(async()=>{n--;$("#cd").textContent=n;if(n>0)return;clearInterval(tm);
+  $("#ok").style.display="none";$("#ad").textContent="답이 없어서 대신 연락하고 있어요";$("#cd").textContent="🚨";
+  for(const t of["📍 현재 위치 확인","📞 보호자 2명에게 전화·문자","🚑 119에 위치와 복약 정보 전달"]){await sleep(1000);const d=document.createElement("div");d.className="b sys";d.textContent=t;$("#ap").appendChild(d)}
+  await sleep(1000);const c=document.createElement("button");c.className="btn";c.textContent="확인";c.onclick=end;$("#ap").appendChild(c);
+  S.ev++;S.rt.push(30);addLog("⌚ "+L+" → 응답 없음, 보호자·119 자동 연락 (30초)");},1000)}
+$("#fl").onclick=()=>alarm("fall");$("#hr").onclick=()=>alarm("heart");
+/* 마음 */
+$("#tk").onclick=()=>{open();bub("ai","오늘은 어떤 이야기를 나눠볼까요?");menu(["talk","old","worry"])};
+const LE=[["🎵","트로트 명곡 30분","듣기만 하면 돼요"],["🧘","앉아서 하는 체조 10분","관절에 좋아요"],["🧩","쉬운 낱말 퀴즈 5분","기억력 놀이"],["📺","옛날 드라마 1회","편안하게 보기"],["🌿","집 앞 공원 산책 20분","햇볕도 쬐어요"],["📖","오늘의 짧은 시 낭독","제가 읽어드려요"]];
+let li=0;
+function le(){$("#le").innerHTML=[0,1,2].map(j=>{const n=(li+j)%LE.length,[i,t,d]=LE[n];return `<div class="row"><div><b>${i} ${t}</b><p class="mut">${d}</p></div><button class="mini" data-l="${n}">해볼래요</button></div>`}).join("");
+ $$("[data-l]").forEach(b=>b.onclick=()=>{const t=LE[+b.dataset.l][1];open();bub("ai","좋아요! “"+t+"”를 시작할게요.");btn("닫기",close);addLog("여가 활동: "+t)})}
+$("#lm").onclick=()=>{li=(li+3)%LE.length;le()};le();
+/* 건강 */
+$$("[data-m]").forEach(b=>b.onclick=()=>{b.textContent="✔ 완료";b.disabled=true;S.md++;S.mt++;earn();addLog("복약 완료: "+b.closest(".row").querySelector("b").textContent)});
+function rec(){$("#rl").innerHTML=(S.rec||[]).slice(0,3).map(r=>`<div class="log"><b>${r.t}</b> 혈압 ${r.bp||"-"} · 혈당 ${r.gl||"-"}</div>`).join("")}
+$("#rs").onclick=()=>{const bp=+$("#bp").value,gl=+$("#gl").value;if(!bp&&!gl)return;(S.rec=S.rec||[]).unshift({t:now(),bp,gl});
+ const hi=bp>=160||gl>=200;addLog(hi?"⚠ 혈압 "+bp+" · 혈당 "+gl+" → 높은 수치, 보호자·주치의에게 알림":"건강 기록: 혈압 "+(bp||"-")+" · 혈당 "+(gl||"-"));
+ if(hi){S.ev++;open();bub("ai","수치가 평소보다 높아요. 보호자와 주치의께 알려드렸어요. 어지럽거나 가슴이 답답하면 바로 말씀해주세요.");btn("괜찮아요",close);btn("119 연결해줘",()=>{act.innerHTML="";bub("sys","🚑 119에 위치와 복약 정보를 전달하는 중…");addLog("119 연결 요청");btn("닫기",close)},"red")}
+ $("#bp").value=$("#gl").value="";rec()};
+/* 외출 */
+const EV=[["경로당 노래교실","10:30","오늘 · 걸어서 6분"],["주민센터 스마트폰 교실","14:00","수요일 · 버스 2정거장"],["동네 걷기 모임","09:00","금요일 · 걸어서 3분"]];
+const R=[["09:00","집에서 출발"],["12:00","할매국밥 점심 (도보 8분)"],["15:00","약국에서 약 받기 (도보 5분)"],["16:00","집 도착"]];
+function rt(){R.sort((a,b)=>a[0]<b[0]?-1:1);$("#rt").innerHTML=R.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}
+function ev(){$("#ev").innerHTML=EV.map((e,i)=>`<div class="row"><div><b>${e[0]}</b><p class="mut">${e[2]} ${e[1]}</p></div><button class="mini" data-e="${i}">같이 갈래요</button></div>`).join("");
+ $$("[data-e]").forEach(b=>b.onclick=()=>{const e=EV[+b.dataset.e];b.textContent="✔ 신청";b.disabled=true;addLog("모임 신청: "+e[0]);if(e[2].startsWith("오늘")){R.push([e[1],e[0]+" 참여 (도보 6분)"]);rt()}})}
+$$("[data-b]").forEach(b=>b.onclick=()=>{open();bub("ai","네, 도와드릴게요.");run(b.dataset.b)});
+$("#rb").onclick=()=>{open();bub("ai","걷는 거리가 짧아지게 순서를 정리했어요. 오후에 비 소식이 있어서 약국은 점심 먹고 바로 가는 걸 추천해요. 택시도 미리 불러둘까요?");btn("네, 불러주세요",()=>run("taxi"));btn("괜찮아요",close,"alt");addLog("이동 동선 정리")};
+ev();rt();
+draw();
+</script></body></html>
